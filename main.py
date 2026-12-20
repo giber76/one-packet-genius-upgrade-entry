@@ -46,6 +46,10 @@ SENTENCE = (
 
 
 def main() -> None:
+    # Gate guard: one English sentence, 1-180 characters, so a future
+    # edit that breaks the format fails here instead of at grading.
+    assert 1 <= len(SENTENCE) <= 180, len(SENTENCE)
+    assert SENTENCE.endswith(".") and SENTENCE.count(".") == 1
     dest = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     # In the grader /output is a mount point: create it when it is
     # missing, never remove it and never empty it wholesale.
